@@ -1,0 +1,12 @@
+name: First workflow
+on: [push]
+
+jobs:
+  runs-on: ubuntu-latest
+  steps:
+    - name: echo a string
+      run: echo "hello world"
+    - name: multiline command
+      run: |
+        node -v
+        npm -v
