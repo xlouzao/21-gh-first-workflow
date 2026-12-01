@@ -9,3 +9,16 @@ jobs:
         run: |
           echo "Missing semicolon (1)"
           echo "::error::Missing semicolon"
+
+      - name: Setting an error message with params
+        run: |
+          echo "::error title=Error,file=app.js,line=1,endLine=3,col=1,endColumn=5::Missing semicolon"
+      - name: Setting an debug message with params
+        run: |
+          echo "::debug title=Debug,file=app.js,line=1,endLine=3,col=1,endColumn=5::Missing semicolon"
+      - name: Setting an warning message with params
+        run: |
+          echo "::warning title=Warning,file=app.js,line=1,endLine=3,col=1,endColumn=5::Missing semicolon"
+      - name: Setting a notice message with params
+        run: |
+          echo "::notice title=Notice,file=app.js,line=1,endLine=3,col=1,endColumn=5::Missing semicolon"
