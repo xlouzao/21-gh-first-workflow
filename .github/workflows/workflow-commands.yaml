@@ -22,3 +22,13 @@ jobs:
       - name: Setting a notice message with params
         run: |
           echo "::notice title=Notice,file=app.js,line=1,endLine=3,col=1,endColumn=5::Missing semicolon"
+      - name: Group of logs
+        run: |
+          echo "::group::My group title"
+          echo "Inside my group"
+          echo "::endgroup::"
+      - name: Masking a value
+        run: |
+          echo "::add-mask::Secret String"
+      - name: Echo a secret
+        run: echo "My secret is Secret String"
