@@ -8,4 +8,4 @@ jobs:
       - name: Setting an error message
         run: |
           echo "Missing semicolon (1)"
-          echo "::echo::Missing semicolon"
+          echo "::error::Missing semicolon"
