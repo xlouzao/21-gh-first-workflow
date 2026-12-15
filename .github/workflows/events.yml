@@ -1,6 +1,15 @@
 name: Repository Evens
 on:
   push:
+    branches:
+      # ojo que el orden es importante, primero las ramas que quieres incluir y luego las que quieres excluir
+      - main
+      - "/feature/*" # cualquier caracter excepto /
+      - "/feature/**" #  cualquier caracter incluyendo /
+      - "!/feature/featA" # excluye esa rama
+
+    # branches-ignore:
+    #   - feature/featA
   pull_request:
     types: [opened, assigned, reopened, synchronize]
   issues:
