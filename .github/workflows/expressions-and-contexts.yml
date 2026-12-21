@@ -1,0 +1,23 @@
+name: Expressions & Contexts
+on: [push, pull_request, issues, workflow_dispatch]
+run-name: "Expressions & Contexts by @{{ github.actor }}, event: ${{ github.event_name }}"
+jobs:
+  usin-experssions-and-contexts:
+    runs-on: ubuntu-Latest
+    steps:
+      - name: Expressions
+        run: |
+          echo ${{ 'hola mundo '}}
+          echo ${{ 1 }}
+          echo ${{ null }}
+          echo ${{ true }}
+          echo ${{ 1 > 2}}
+          echo ${{ 'string' == 'String' }}
+          echo ${{ true || (false && true)}}
+      - name: Dump Contexts
+        run: |
+          echo '${{ toJson(github) }}'
+          echo '${{ toJson(job) }}'
+          echo '${{ toJson(secrets) }}'
+          echo '${{ toJson(steps) }}'
+          echo '${{ toJson(runner) }}'
