@@ -1,0 +1,10 @@
+name: Environment Variables
+on: [push]
+jobs:
+  env-vars-and-context:
+    runs-on: ubuntu-Latest
+    steps:
+      - name: Log ENV var
+        run: echo $GITHUB_REF
+      - name: Log Context
+        run: echo '${{ github.ref }}'
