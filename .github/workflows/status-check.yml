@@ -5,12 +5,14 @@ jobs:
     runs-on: ubuntu-Latest
     steps:
       - name: Step 1
-        run: sleep 20
+        run: |
+          sleep 20
+          exit 1
+      - name: Fail
+        run: exit 1
       - name: Runs on Failure
         if: failure()
         run: echo "This step runs only on failure in en step previous."
-      - name: Fail
-        run: exit 1
       - name: Runs on Success
         # default behaviour
         if: success()
