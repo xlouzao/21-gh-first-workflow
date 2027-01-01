@@ -7,12 +7,15 @@ jobs:
       - name: Step 1
         run: |
           sleep 20
-          exit 1
-      - name: Fail
+      - name: step 2
+        id: step-2
         run: exit 1
       - name: Runs on Failure
         if: failure()
         run: echo "This step runs only on failure in en step previous."
+      - name: Runs on specific step failure
+        if: failure() && steps.step-2.conclusion == 'failure'
+        run: echo "Step 2 has failed, so this step runs."
       - name: Runs on Success
         # default behaviour
         if: success()
