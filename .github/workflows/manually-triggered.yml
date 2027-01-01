@@ -9,7 +9,7 @@ on:
         required: true
         default: "Default"
       number:
-        description: "A number inpput"
+        description: "A number input"
         default: 4
         type: number
       option:
@@ -22,7 +22,7 @@ on:
           - Option 2
           - Option 3
       boolean:
-        description: A boolean option
+        description: "A boolean option"
         required: false
         type: boolean
       environment:

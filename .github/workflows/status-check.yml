@@ -1,0 +1,28 @@
+name: Status Checked
+on: [push]
+jobs:
+  job-1:
+    runs-on: ubuntu-Latest
+    steps:
+      - name: Step 1
+        run: sleep 20
+      - name: Runs on Failure
+        if: failure()
+        run: echo "This step runs only on failure."
+      - name: Runs on Success
+        # default behaviour
+        if: success()
+        run: echo "This step runs only on success."
+      - name: Runs on Always
+        if: always()
+        run: echo "This step runs always."
+      - name: Runs on Cancelled
+        if: cancelled()
+        run: echo "This step runs only on cancelled."
+
+  job-2:
+    runs-on: ubuntu-Latest
+    needs: job-1
+    if: failure()
+    steps:
+      - run: echo "job 2"
